@@ -49,6 +49,9 @@
     document.querySelector('.wordmark').setAttribute('aria-label', t('张道涵 首页','Daohan Zhang Home'));
     document.querySelector('.academic-portrait').alt = t('张道涵个人照片','Portrait of Daohan Zhang');
     bilingualElements.forEach(el => el.textContent = next === 'en' ? el.dataset.en : el.dataset.zh);
+    document.querySelectorAll('.about-content > p').forEach(el => {
+      el.innerHTML = esc(el.textContent).replace(/The World Economy|China &amp; World Economy/g, journal => `<em>${journal}</em>`);
+    });
     $('language-toggle').textContent = next === 'en' ? '中文' : 'EN';
     $('language-toggle').setAttribute('aria-label', next === 'en' ? '切换至中文' : 'Switch to English');
     $('paper-search').placeholder = t('搜索标题、作者或期刊', 'Search title, author or journal');
