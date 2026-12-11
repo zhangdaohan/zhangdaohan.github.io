@@ -15,7 +15,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 9ee091e1fe04523e6761cdc5fcc357c3b71f5bef
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git ccb6f913544dc9517f741d4e70e63a92d820de0a
           git archive FETCH_HEAD -- index.html app.js | tar -x
           git add -- index.html app.js
           if git diff --cached --quiet; then
@@ -24,5 +24,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Remove research overviews and finalize homepage"
+          git commit -m "Unify publication action labels in both languages"
           git push origin HEAD:main
