@@ -15,7 +15,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 0c23bd29e89b059a6141839baecded1b15ff34be
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git d1f069456ce3b5c5f6aca5a37c0a243c2064ac9e
           git archive FETCH_HEAD -- index.html app.js | tar -x
           git add -- index.html app.js
           if git diff --cached --quiet; then
@@ -24,5 +24,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Remove separator before publication volume and issue"
+          git commit -m "Order publications by year, language and journal name"
           git push origin HEAD:main
