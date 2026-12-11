@@ -11,7 +11,7 @@ const rich = (text,runs) => {
 };
 const english = {
  education: ['2021.09~2026.06, Zhejiang University, School of Economics, direct-entry Ph.D. program in International Trade', 'Advisor: Shuzhong Ma (Chang Jiang Distinguished Professor, Ministry of Education)', '2017.09~2021.06, Sichuan University, School of Economics, undergraduate program in International Economics and Trade (bilingual program)'],
- employment: ['2026.09~present, Lecturer, School of International Business, Shanghai University of International Business and Economics', 'Courses: Cross-border E-commerce; Cross-border E-commerce Rules and Governance'],
+ employment: ['2026.11~present, Lecturer, School of International Business, Shanghai University of International Business and Economics', 'Courses: Cross-border E-commerce; Cross-border E-commerce Rules and Governance'],
  grants: ['“The Impact of Digital Trade Barriers on the High-quality Development of China’s Foreign Trade and Policy Responses,” Major Project of the National Social Science Fund of China (23&ZD084), RMB 800,000, 2024.01~2028.12, participant.', '“China’s Role in Reforming Global Economic Governance in the Digital Economy,” Major Project of the National Social Science Fund of China (20ZDA103), RMB 800,000, 2020.04~2022.04, participant.', '“Cross-border E-commerce and China’s Development as a Leading Digital Trade Nation,” General Program of the National Natural Science Foundation of China (71973120), RMB 480,000, 2020.01~2023.12, participant.'],
  conferences: ['Third Digital Trade Forum of the National University International Trade Discipline Collaboration Group, Zhejiang University, session presentation, June 2025.', 'Second Digital Trade Forum of the National University International Trade Discipline Collaboration Group, Nankai University, session presentation, June 2024.'],
  service: ['Referee for Economic Perspectives, Modernization of Management, International Review of Economics & Finance, and other journals.'],
@@ -25,7 +25,7 @@ for (const lang of ['zh','en']) {
    const isPaper=['publications','working'].includes(s.id);
    const items=lang==='en' && english[s.id] ? english[s.id] : s.items;
    const body=items.map((item,i)=>isPaper ? `<li data-source-index="${i+1}"><span class="citation-text">${rich(item,s.runs?.[i])}</span></li>` : `<li>${rich(item,items===s.items?s.runs?.[i]:null)}</li>`).join('\n');
-   const heading=s.id==='publications'?`<h2>${t('学术成果','Research output')}</h2><p class="note">${t('*为通讯作者','* Corresponding author. Citations retain the original wording and order.')}</p><h3>${esc(t(s.title,s.titleEn))}</h3>`:`<h2>${esc(t(s.title,s.titleEn))}</h2>`;
+   const heading=s.id==='publications'?`<h2>${t('学术成果','Research output')}</h2><p class="note">${t('*表示通讯作者','* Corresponding author')}</p><h3>${esc(t(s.title,s.titleEn))}</h3>`:`<h2>${esc(t(s.title,s.titleEn))}</h2>`;
    return `<section id="${s.id}">${heading}<${isPaper?'ol':'ul'} class="${isPaper?'citations':'cv-items'}">${body}</${isPaper?'ol':'ul'}></section>`;
  }).join('\n');
  const html=`<!DOCTYPE html>

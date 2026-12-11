@@ -14,3 +14,6 @@
 .academic-portrait{width:230px;max-width:100%;height:auto;aspect-ratio:614 / 898;border-radius:0;object-fit:contain;object-position:center;margin-bottom:28px}
 @media(max-width:720px){.academic-portrait{width:200px;height:auto;margin-bottom:24px}}
 @media print{.academic-portrait{width:100px;height:auto}}
+
+/* Hide the thin scan edge while keeping the original half-body framing. */
+.academic-portrait{clip-path:inset(1px);border:0;box-shadow:none}
