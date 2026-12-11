@@ -15,14 +15,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 6e30102986129aeb481582b45c6d23e0ce96decd
-          git archive FETCH_HEAD -- index.html profile.json typography.css scripts/build-cv.mjs cv.html cv-en.html cv-source.json | tar -x
-          git add -- index.html profile.json typography.css scripts/build-cv.mjs cv.html cv-en.html cv-source.json
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 0c23bd29e89b059a6141839baecded1b15ff34be
+          git archive FETCH_HEAD -- index.html app.js | tar -x
+          git add -- index.html app.js
           if git diff --cached --quiet; then
             echo "This revision is already applied."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update biography, journal service and footer layout"
+          git commit -m "Remove separator before publication volume and issue"
           git push origin HEAD:main
