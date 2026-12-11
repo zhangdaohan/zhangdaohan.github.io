@@ -15,8 +15,8 @@
 @media(max-width:720px){.academic-portrait{width:200px;height:auto;margin-bottom:24px}}
 @media print{.academic-portrait{width:100px;height:auto}}
 
-/* Hide the thin scan edge while keeping the original half-body framing. */
-.academic-portrait{clip-path:inset(1px);border:0;box-shadow:none}
+/* Mask the scan border and upper background margins; preserve face and shoulders. */
+.academic-portrait{clip-path:polygon(7% 1px,93% 1px,93% 67%,calc(100% - 1px) 74%,calc(100% - 1px) calc(100% - 1px),1px calc(100% - 1px),1px 74%,7% 67%);border:0;box-shadow:none}
 
 .hero .academic-profile h1.profile-name{font-size:39px;color:#56351e;letter-spacing:.03em}
 @media(max-width:1000px){.hero .academic-profile h1.profile-name{font-size:34px}}
