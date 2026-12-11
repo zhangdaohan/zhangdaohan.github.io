@@ -15,7 +15,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 2e32ecafa071246b4ded63d604320661e821bcc8
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 1f1a3aec629cf1c64928a4c473b89d523b31db97
           git archive FETCH_HEAD -- index.html github-theme.css | tar -x
           git add -- index.html github-theme.css
           if git diff --cached --quiet; then
@@ -24,5 +24,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Clean portrait background edges and simplify section headings"
+          git commit -m "Remove remaining portrait top edge artifact"
           git push origin HEAD:main
