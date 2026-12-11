@@ -25,7 +25,7 @@
       const working = p.status === 'working';
       const title = esc(localized(p,'title'));
       const paperTitle = working ? title : `<a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${title}</a>`;
-      const journal = (!working || p.accepted) && p.journal ? `<p class="paper-journal"><em>${esc(localized(p,'journal'))}</em>${p.ranking ? t('（',' (') + esc(localized(p,'ranking')) + t('）',')') : ''}${p.accepted ? ' · ' + t('录用待刊','Accepted for publication') : ''}${p.issue ? ' · ' + esc(p.issue) : ''}</p>` : '';
+      const journal = (!working || p.accepted) && p.journal ? `<p class="paper-journal"><em>${esc(localized(p,'journal'))}</em>${p.ranking ? t('（',' (') + esc(localized(p,'ranking')) + t('）',')') : ''}${p.accepted ? ' · ' + t('录用待刊','Accepted for publication') : ''}${p.issue ? ' ' + esc(p.issue) : ''}</p>` : '';
       const actions = working ? '' : `<div class="paper-actions"><a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${p.doi || p.url ? t('期刊页面','Publication page') : t('学术检索','Find paper')}</a><button data-cite="${p.id}">${t('复制引用','Copy citation')}</button></div>`;
       const note = !working && p.note ? `<p class="paper-note">${esc(localized(p,'note'))}</p>` : '';
       const summary = !working && p.summary ? `<details><summary>${t('研究概述','Research overview')}</summary><p>${esc(localized(p,'summary'))}</p></details>` : '';
