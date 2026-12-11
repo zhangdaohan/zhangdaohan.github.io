@@ -15,14 +15,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git fcf5386fcc5f155e6bbe7aa2ead581a012670f2f
-          git archive FETCH_HEAD -- index.html cv.html cv-en.html cv-source.json typography.css assets/portrait.webp scripts/build-cv.mjs README.md | tar -x
-          git add -- index.html cv.html cv-en.html cv-source.json typography.css assets/portrait.webp scripts/build-cv.mjs README.md
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 716696dc39f06bfa72eb3f39a3c1a121bd7a4634
+          git archive FETCH_HEAD -- index.html app.js content.js cv.html cv-en.html cv-source.json profile.json typography.css github-theme.css scripts/build-cv.mjs | tar -x
+          git add -- index.html app.js content.js cv.html cv-en.html cv-source.json profile.json typography.css github-theme.css scripts/build-cv.mjs
           if git diff --cached --quiet; then
             echo "This revision is already applied."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update navigation, portrait, ORCID, typography and Word-ordered CV"
+          git commit -m "Restore CV emphasis, full portrait and complete publication list"
           git push origin HEAD:main
