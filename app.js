@@ -19,7 +19,10 @@
   function renderPapers() {
     const query = $('paper-search').value.trim().toLocaleLowerCase();
     const papers = ACADEMIC.publications.filter(p => (filter === 'all' || p.status === filter) && (!query || [p.title,p.titleEn,p.authors,p.authorsEn,p.journal,p.journalEn,p.year].join(' ').toLocaleLowerCase().includes(query)));
-    papers.sort((a,b) => (b.year || 0) - (a.year || 0));
+    const journalOrder = new Intl.Collator('zh-CN-u-co-pinyin', {sensitivity:'base'});
+    papers.sort((a,b) => (b.year || 0) - (a.year || 0)
+      || (a.lang === 'zh' ? 0 : 1) - (b.lang === 'zh' ? 0 : 1)
+      || journalOrder.compare(a.journal || '', b.journal || ''));
     $('paper-count').textContent = t(`显示 ${papers.length} 篇`, `${papers.length} paper${papers.length === 1 ? '' : 's'}`);
     $('paper-list').innerHTML = papers.length ? papers.map(p => {
       const working = p.status === 'working';
