@@ -49,3 +49,15 @@ h3, h4, .paper-title { font-weight: 600; }
 .about-content>p,.cv-page #biography>p{text-align:justify;text-justify:auto;text-align-last:start}
 
 .footer{justify-content:flex-end}
+
+/* Chinese quotation marks and em dashes use the Chinese typeface at each typographic tier. */
+@font-face{font-family:"Academic Quotes Hei";src:local("SimHei"),local("Heiti SC"),local("STHeiti"),local("Microsoft YaHei"),local("Noto Sans CJK SC");unicode-range:U+2014,U+201C-201D}
+@font-face{font-family:"Academic Quotes Song";src:local("SimSun"),local("Songti SC"),local("STSong"),local("Noto Serif CJK SC");unicode-range:U+2014,U+201C-201D}
+@font-face{font-family:"Academic Quotes Fang";src:local("FangSong"),local("STFangsong"),local("FangSong_GB2312"),local("SimSun"),local("Songti SC"),local("Noto Serif CJK SC");unicode-range:U+2014,U+201C-201D}
+@font-face{font-family:"Academic Quotes Kai";src:local("KaiTi"),local("STKaiti"),local("Kaiti SC"),local("SimSun"),local("Noto Serif CJK SC");unicode-range:U+2014,U+201C-201D}
+html:lang(zh){
+  --font-hei:"Academic Quotes Hei","Times New Roman","SimHei","Heiti SC","STHeiti","Microsoft YaHei",sans-serif;
+  --font-song:"Academic Quotes Song","Times New Roman","SimSun","Songti SC","STSong","Noto Serif CJK SC",serif;
+  --font-fang:"Academic Quotes Fang","Times New Roman","FangSong","STFangsong","FangSong_GB2312","Noto Serif CJK SC",serif;
+  --font-kai:"Academic Quotes Kai","Times New Roman","KaiTi","STKaiti","Kaiti SC","Noto Serif CJK SC",serif;
+}
