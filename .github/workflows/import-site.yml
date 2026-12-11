@@ -15,14 +15,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 159c686af367baeba3c8f014f031c2edfb91c35f
-          git archive FETCH_HEAD -- index.html app.js content.js | tar -x
-          git add -- index.html app.js content.js
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 2e32ecafa071246b4ded63d604320661e821bcc8
+          git archive FETCH_HEAD -- index.html github-theme.css | tar -x
+          git add -- index.html github-theme.css
           if git diff --cached --quiet; then
             echo "This revision is already applied."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh publication scripts and display CV journal rankings"
+          git commit -m "Clean portrait background edges and simplify section headings"
           git push origin HEAD:main
