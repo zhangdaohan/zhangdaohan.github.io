@@ -1,0 +1,29 @@
+name: Import academic homepage
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-site.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the published homepage once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f index.html; then
+            echo "Homepage already imported; no changes made."
+            exit 0
+          fi
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 7ff4f2f5df40c91e0645fb97b57ccf9d6bd26735
+          git archive FETCH_HEAD | tar -x
+          sed -i 's/PiggyBall.github.io/zhangdaohan.github.io/g; s/piggyball.github.io/zhangdaohan.github.io/g' README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Import published academic homepage"
+          git push origin HEAD:main
