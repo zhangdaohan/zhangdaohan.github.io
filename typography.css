@@ -1,0 +1,43 @@
+/* Latin glyphs use Times New Roman; Chinese falls back to the assigned tier. */
+:root {
+  --font-hei: "Times New Roman", "SimHei", "Heiti SC", "STHeiti", "Microsoft YaHei", sans-serif;
+  --font-song: "Times New Roman", "SimSun", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --font-fang: "Times New Roman", "FangSong", "STFangsong", "FangSong_GB2312", "Noto Serif CJK SC", serif;
+  --font-kai: "Times New Roman", "KaiTi", "STKaiti", "Kaiti SC", "Noto Serif CJK SC", serif;
+  --sans: var(--font-fang);
+  --serif: var(--font-song);
+}
+body, button, input, textarea { font-family: var(--font-fang); }
+h1, h2, .hero h1, .hero .cn-name, .hero .en-name, .cv-page h1 span,
+.site-header, .site-header nav a, .wordmark, .eyebrow, .cv-page .kicker {
+  font-family: var(--font-hei);
+}
+h3, h4, .paper-title, .subsection-title, .record strong, .book-list strong,
+.profile-links, .paper-filters, .cv-toolbar, .cv-page h3 { font-family: var(--font-song); }
+.small-note, .section-side-note, .paper-note, .paper-contribution, .papers-meta,
+.timeline-date, .grant-meta, .translation-note, .cv-page .note,
+.cv-page .address, .cv-page .updated, footer { font-family: var(--font-kai); }
+.paper-year, .en-name, .wordmark, .eyebrow, .kicker { font-variant-numeric: lining-nums; }
+body { line-height: 1.85; }
+.site-header nav a { white-space: nowrap; }
+.site-header nav { gap: 25px; }
+h1, h2 { font-weight: 600; }
+h3, h4, .paper-title { font-weight: 600; }
+.cv-page .citation-text { font-family: var(--font-fang); }
+.cv-page .cv-items { list-style: none; padding-left: 0; }
+.cv-page .cv-items li { padding-left: 0; }
+.cv-page h3 { font-size: 18px; margin: 12px 0; }
+.cv-page .orcid { font-size: 14px; }
+@media (min-width: 721px) and (max-width: 1100px) {
+  .header-inner { gap: 18px; padding-left: 24px; padding-right: 24px; }
+  .site-header nav { gap: 16px; }
+  .site-header nav a { font-size: 15px; }
+}
+@media print {
+  .cv-page h3 { font-size: 11pt; break-after: avoid; }
+  .cv-page .orcid { font-size: 9pt; }
+}
+/* Override the previous theme's remaining Latin display fonts. */
+.paper-year, .email-link, .footer-name, .monogram, .course-icon {
+  font-family: "Times New Roman", var(--font-fang);
+}
