@@ -43,7 +43,9 @@
   function setLanguage(next) {
     language = next;
     document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-    document.title = t('张道涵 | Daohan Zhang · 学术主页', 'Daohan Zhang | Academic Website');
+    document.title = t('张道涵 · 学术主页', 'Daohan Zhang | Academic Website');
+    document.querySelector('.wordmark').setAttribute('aria-label', t('张道涵 首页','Daohan Zhang Home'));
+    document.querySelector('.academic-portrait').alt = t('张道涵个人照片','Portrait of Daohan Zhang');
     bilingualElements.forEach(el => el.textContent = next === 'en' ? el.dataset.en : el.dataset.zh);
     $('language-toggle').textContent = next === 'en' ? '中文' : 'EN';
     $('language-toggle').setAttribute('aria-label', next === 'en' ? '切换至中文' : 'Switch to English');

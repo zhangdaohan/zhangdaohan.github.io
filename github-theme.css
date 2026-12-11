@@ -17,3 +17,6 @@
 
 /* Hide the thin scan edge while keeping the original half-body framing. */
 .academic-portrait{clip-path:inset(1px);border:0;box-shadow:none}
+
+.hero .academic-profile h1.profile-name{font-size:39px;color:#56351e;letter-spacing:.03em}
+@media(max-width:1000px){.hero .academic-profile h1.profile-name{font-size:34px}}
