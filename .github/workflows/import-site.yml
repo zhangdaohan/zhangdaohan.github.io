@@ -15,14 +15,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git ccb6f913544dc9517f741d4e70e63a92d820de0a
-          git archive FETCH_HEAD -- index.html app.js | tar -x
-          git add -- index.html app.js
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 25902eef64285915b43567f3b221005cc670309e
+          git archive FETCH_HEAD -- index.html app.js content.js github-theme.css assets/papers assets/data data | tar -x
+          cat assets/data/china-telegraph-1907.zip.part1 assets/data/china-telegraph-1907.zip.part2 assets/data/china-telegraph-1907.zip.part3 > assets/data/china-telegraph-1907.zip
+          echo "0cf68c6cc2d4bfc9684400b1fc68b35b4b893351864bf09ffeae553654046576  assets/data/china-telegraph-1907.zip" | sha256sum -c -
+          rm -- assets/data/china-telegraph-1907.zip.part1 assets/data/china-telegraph-1907.zip.part2 assets/data/china-telegraph-1907.zip.part3
+          git add -- index.html app.js content.js github-theme.css assets/papers assets/data data
           if git diff --cached --quiet; then
             echo "This revision is already applied."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Unify publication action labels in both languages"
+          git commit -m "Add paper PDFs and telegraph research data"
           git push origin HEAD:main
