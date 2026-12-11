@@ -9,7 +9,7 @@
   const localized = (p, field) => language === 'en' && p[field + 'En'] ? p[field + 'En'] : p[field];
   const sourceUrl = p => p.doi ? 'https://doi.org/' + p.doi : (p.url || 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title));
   const citation = p => `${p.authors.replace(/\*/g, '')}. ${p.year || (p.status === 'accepted' ? t('录用待刊', 'Forthcoming') : t('工作论文', 'Working paper'))}. ${p.title}.${p.journal ? ' ' + p.journal : ''}${p.issue ? ', ' + p.issue : ''}.${p.doi ? ' https://doi.org/' + p.doi : ''}`;
-  const names = s => esc(s).replace(/Daohan Zhang|Zhang, D\.|张道涵/g, '<strong>$&</strong>');
+  const names = (s, cofirst) => esc(s).replace(/(?:Daohan Zhang|Zhang, D\.|张道涵)\*?/g, name => `<strong>${name}${cofirst ? t('（共同一作）',' (co-first author)') : ''}</strong>`);
   let toastTimer;
   function toast(text) { $('toast').textContent = text; $('toast').classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('visible'), 2600); }
   async function copy(text) {
@@ -23,14 +23,13 @@
     $('paper-count').textContent = t(`显示 ${papers.length} 篇`, `${papers.length} paper${papers.length === 1 ? '' : 's'}`);
     $('paper-list').innerHTML = papers.length ? papers.map(p => {
       const working = p.status === 'working';
-      const contribution = [p.cofirst ? t('共同第一作者','Equal contribution') : '', p.corresponding ? t('通讯作者','Corresponding author') : ''].filter(Boolean).join(' · ');
       const title = esc(localized(p,'title'));
       const paperTitle = working ? title : `<a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${title}</a>`;
-      const journal = (!working || p.accepted) && p.journal ? `<p class="paper-journal"><em>${esc(localized(p,'journal'))}</em>${p.ranking ? '（' + esc(localized(p,'ranking')) + '）' : ''}${p.accepted ? ' · ' + t('录用待刊','Accepted for publication') : ''}${p.issue ? ' · ' + esc(p.issue) : ''}</p>` : '';
+      const journal = (!working || p.accepted) && p.journal ? `<p class="paper-journal"><em>${esc(localized(p,'journal'))}</em>${p.ranking ? t('（',' (') + esc(localized(p,'ranking')) + t('）',')') : ''}${p.accepted ? ' · ' + t('录用待刊','Accepted for publication') : ''}${p.issue ? ' · ' + esc(p.issue) : ''}</p>` : '';
       const actions = working ? '' : `<div class="paper-actions"><a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${p.doi || p.url ? t('期刊页面','Publication page') : t('学术检索','Find paper')}</a><button data-cite="${p.id}">${t('复制引用','Copy citation')}</button></div>`;
       const note = !working && p.note ? `<p class="paper-note">${esc(localized(p,'note'))}</p>` : '';
       const summary = !working && p.summary ? `<details><summary>${t('研究概述','Research overview')}</summary><p>${esc(localized(p,'summary'))}</p></details>` : '';
-      return `<article class="paper" id="paper-${p.id}"><div class="paper-year">${p.year || `<span class="paper-tag">${t('工作论文','Working paper')}</span>`}</div><div class="paper-body"><h3 class="paper-title">${paperTitle}</h3><p class="paper-authors">${names(localized(p,'authors'))}</p>${journal}${contribution ? `<p class="paper-contribution">${esc(contribution)}</p>` : ''}${note}${actions}${summary}</div></article>`;
+      return `<article class="paper" id="paper-${p.id}"><div class="paper-year">${p.year || `<span class="paper-tag">${t('工作论文','Working paper')}</span>`}</div><div class="paper-body"><h3 class="paper-title">${paperTitle}</h3><p class="paper-authors">${names(localized(p,'authors'),p.cofirst)}</p>${journal}${note}${actions}${summary}</div></article>`;
     }).join('') : `<p class="paper-empty">${t('当前分类中没有匹配的论文，可尝试其他关键词或切换到“全部”。','No matching papers in this category. Try another search or select All.')}</p>`;
     $('translation-note').hidden = language !== 'en';
     document.querySelectorAll('[data-filter]').forEach(button => { const selected = button.dataset.filter === filter; button.classList.toggle('active', selected); button.setAttribute('aria-pressed', String(selected)); });
