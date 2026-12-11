@@ -1,4 +1,4 @@
-name: Import academic homepage
+name: Apply reviewed homepage update
 on:
   workflow_dispatch:
   push:
@@ -7,23 +7,22 @@ on:
 permissions:
   contents: write
 jobs:
-  import:
+  update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Copy the published homepage once
+      - name: Apply the approved homepage revision
         shell: bash
         run: |
           set -euo pipefail
-          if test -f index.html; then
-            echo "Homepage already imported; no changes made."
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git fcf5386fcc5f155e6bbe7aa2ead581a012670f2f
+          git archive FETCH_HEAD -- index.html cv.html cv-en.html cv-source.json typography.css assets/portrait.webp scripts/build-cv.mjs README.md | tar -x
+          git add -- index.html cv.html cv-en.html cv-source.json typography.css assets/portrait.webp scripts/build-cv.mjs README.md
+          if git diff --cached --quiet; then
+            echo "This revision is already applied."
             exit 0
           fi
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 7ff4f2f5df40c91e0645fb97b57ccf9d6bd26735
-          git archive FETCH_HEAD | tar -x
-          sed -i 's/PiggyBall.github.io/zhangdaohan.github.io/g; s/piggyball.github.io/zhangdaohan.github.io/g' README.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "Import published academic homepage"
+          git commit -m "Update navigation, portrait, ORCID, typography and Word-ordered CV"
           git push origin HEAD:main
