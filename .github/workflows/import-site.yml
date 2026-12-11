@@ -15,14 +15,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 9ce6b1c88daf4be1c87d4710fbd182fa36ed31cb
-          git archive FETCH_HEAD -- index.html typography.css scripts/build-cv.mjs cv.html cv-en.html | tar -x
-          git add -- index.html typography.css scripts/build-cv.mjs cv.html cv-en.html
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git afaf093e5578a7e8462b7c64ce0eddb5b2d94604
+          git archive FETCH_HEAD -- index.html app.js | tar -x
+          git add -- index.html app.js
           if git diff --cached --quiet; then
             echo "This revision is already applied."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Use Chinese punctuation typography for quotes and em dashes"
+          git commit -m "Italicize English journal names in homepage biography"
           git push origin HEAD:main
