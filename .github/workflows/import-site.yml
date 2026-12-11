@@ -15,7 +15,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git db15e09222220e29f3b27aa8bac079712fd9369c
+          git fetch https://github.com/PiggyBall/PiggyBall.github.io.git 10a773e1b645c072261cc0d43c62ebab6899dfef
           git archive FETCH_HEAD -- index.html app.js content.js cv.html cv-en.html cv-source.json profile.json github-theme.css scripts/build-cv.mjs | tar -x
           git add -- index.html app.js content.js cv.html cv-en.html cv-source.json profile.json github-theme.css scripts/build-cv.mjs
           if git diff --cached --quiet; then
@@ -24,5 +24,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Correct employment date, clarify awards and accepted paper"
+          git commit -m "Use language-specific names and retain corrected profile details"
           git push origin HEAD:main
