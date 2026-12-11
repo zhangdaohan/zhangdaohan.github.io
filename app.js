@@ -29,7 +29,7 @@
       const title = esc(localized(p,'title'));
       const paperTitle = working ? title : `<a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${title}</a>`;
       const journal = (!working || p.accepted) && p.journal ? `<p class="paper-journal"><em>${esc(localized(p,'journal'))}</em>${p.ranking ? t('（',' (') + esc(localized(p,'ranking')) + t('）',')') : ''}${p.accepted ? ' · ' + t('录用待刊','Accepted for publication') : ''}${p.issue ? ' ' + esc(p.issue) : ''}</p>` : '';
-      const actions = working ? '' : `<div class="paper-actions"><a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${p.doi || p.url ? t('期刊页面','Publication page') : t('学术检索','Find paper')}</a><button data-cite="${p.id}">${t('复制引用','Copy citation')}</button></div>`;
+      const actions = working ? '' : `<div class="paper-actions"><a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${t('查看论文','View paper')}</a><button data-cite="${p.id}">${t('复制引用','Copy citation')}</button></div>`;
       const note = !working && p.note ? `<p class="paper-note">${esc(localized(p,'note'))}</p>` : '';
       return `<article class="paper" id="paper-${p.id}"><div class="paper-year">${p.year || `<span class="paper-tag">${t('工作论文','Working paper')}</span>`}</div><div class="paper-body"><h3 class="paper-title">${paperTitle}</h3><p class="paper-authors">${names(localized(p,'authors'),p.cofirst)}</p>${journal}${note}${actions}</div></article>`;
     }).join('') : `<p class="paper-empty">${t('当前分类中没有匹配的论文，可尝试其他关键词或切换到“全部”。','No matching papers in this category. Try another search or select All.')}</p>`;
