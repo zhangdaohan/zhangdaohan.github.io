@@ -10,6 +10,64 @@
         "2021.09~2026.06，浙江大学，经济学院，国际贸易学，直接攻博",
         "导师：马述忠（教育部长江学者特聘教授）",
         "2017.09~2021.06，四川大学，经济学院，国际经济与贸易（双语班），本科"
+      ],
+      "runs": [
+        [
+          {
+            "text": "2021.09~2026.06，",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "浙江大学",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": "，经济学院，国际贸易学，",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "直接攻博",
+            "bold": true,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "导师：",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "马述忠",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": "（教育部长江学者特聘教授）",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "2017.09~2021.06，",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "四川大学",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": "，经济学院，国际经济与贸易（双语班），本科",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -19,6 +77,22 @@
       "items": [
         "2026.09至今，上海对外经贸大学，国际经贸学院，讲师",
         "承担课程：跨境电子商务、跨境电商规则与治理等"
+      ],
+      "runs": [
+        [
+          {
+            "text": "2026.09至今，上海对外经贸大学，国际经贸学院，讲师",
+            "bold": true,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "承担课程：跨境电子商务、跨境电商规则与治理等",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -40,6 +114,426 @@
         "Ma, S., Pan, G., & Zhang, D.（共同一作） (2026). Exploring the Immigrant‐Trade Links in Cross‐Border e‐Commerce: Evidence from Chinese Immigrants in the United States. The World Economy (SSCI, JCR Q1), 49(5), 1072-1089.",
         "Guo, X., Zhang, D.（共同一作）, Ma, S., & Chen, Y. (2026). Clan networks and cross-border e-commerce exports: A dual agglomeration perspective. China & World Economy (SSCI, JCR Q1), 34(6), 3–40.",
         "Ma, S., Zhang, D., & Guo, X. (2026). The death of language barriers? An empirical study based on China’s cross-border e-commerce. Applied Economics Letters (SSCI), 33(5), 688-692."
+      ],
+      "runs": [
+        [
+          {
+            "text": "马述忠,贺歌,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ". 海外仓对中国跨境电商出口的影响——兼论新型基础设施的贡献[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "管理世界（CSSCI，AMI顶级）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2025,(12):38-53.（《世界经济年鉴》“2025年国际贸易学最佳中文论文TOP10”）",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",胡增玺. 数字知识流动如何促进区域协调发展——兼论经济增长和平衡发展的双重目标[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "中国工业经济（CSSCI，AMI顶级）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2025,(2):80-98.（",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "人大复印资料",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": "《区域与城市经济》2025年第6期全文转载；英文版发表于China Finance and Economic Review,2026,15(3):104-129.）",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵*",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",陈逸凡. 跨境电子商务与市域协调发展——兼论跨境电商的普惠逻辑[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "经济学动态（CSSCI，AMI权威）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2024,(03):77-95.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵*",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",杜特. 国际时差与跨境电商出口——基于夜间消费视角的解释[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "国际贸易问题（CSSCI，AMI权威）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2024,(10):87-104.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",潘钢健. 互联网搜索、需求适配性与跨境电商出口[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "国际贸易问题（CSSCI，AMI权威）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2023,(09):52-70.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,易子鑫,潘钢健,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵*",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ". 东道国数据隐私保护政策与中国数字服务贸易出口——来自欧盟《通用数据保护条例》的证据[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "财经论丛（CSSCI，AMI核心）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2026,(01):39-49.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,陈佳琪,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵*",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ".目的国数字贸易壁垒如何影响中国出口韧性——基于数据要素约束视角[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "国际经贸探索（CSSCI，AMI核心）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2026,42(8):4-21.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,李彦陈,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵*",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",刘锴. 数字服务贸易壁垒与跨境电子商务出口——来自中国跨境电商运单数据的证据[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "国际经贸探索（CSSCI，AMI核心）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2024,(11):40-56.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",潘钢健. 数字金融与老年人健康：基于优质医疗服务可及机制视角[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "求是学刊（CSSCI，AMI核心）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2022,49(05):56-70.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",刘锴,等. 数字贸易壁垒测度及对中国出口贸易的影响——兼与DSTRI和DTRI的比较[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "国际商务(对外经济贸易大学学报)（CSSCI）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2025,(02):32-48.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "马述忠,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",潘钢健. 电子商务对我国居民幸福感的影响——基于共同富裕视角[J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "计量经济学报（CSCD核心，FMS T1）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",2022,2(03):510-532.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "Ma, S., Pan, G., & ",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "Zhang, D.（共同一作）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": " (2026). Exploring the Immigrant‐Trade Links in Cross‐Border e‐Commerce: Evidence from Chinese Immigrants in the United States. ",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "The World Economy ",
+            "bold": false,
+            "italic": true
+          },
+          {
+            "text": "(",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "SSCI, JCR Q1",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": "), 49(5), 1072-1089.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "Guo, X., ",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "Zhang, D.（共同一作）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ", Ma, S., & Chen, Y. (2026). Clan networks and cross-border e-commerce exports: A dual agglomeration perspective. ",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "China & World Economy",
+            "bold": false,
+            "italic": true
+          },
+          {
+            "text": " (",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "SSCI, JCR Q1",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": "), 34(6), 3–40.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "Ma, S., ",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "Zhang, D.",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ", & Guo, X. (2026). The death of language barriers? An empirical study based on China’s cross-border e-commerce. ",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "Applied Economics Letters",
+            "bold": false,
+            "italic": true
+          },
+          {
+            "text": " (",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "SSCI",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": "), 33(5), 688-692.",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -52,6 +546,103 @@
         "He, G., Quan, S., & Zhang, D.*（共同一作）. Generative AI and the Provision of Public Information: Evidence from Local Governments in China.",
         "Liang, Z., Ma, S., & Zhang, D.（共同一作）. How International Return Migrants Reshape Immigrant-Trade Links: Evidence from Digital Cultural Trade.",
         "Chen, J., Yuan, Z., & Zhang, D.（共同一作）. Unlocking Rural Assets: Collateralizing Land Management Rights and E-commerce Development in China."
+      ],
+      "runs": [
+        [
+          {
+            "text": "马述忠,",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵*",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ". 基于供需视角的数字贸易产业集聚机制：理论脉络与研究展望 [J].",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "经济学动态（CSSCI，AMI权威）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ",录用待刊.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "Pu, F., Shen, Y., & ",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "Zhang, D.*（共同一作）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ". Lost in Localization? Language Barriers and Consumer Ratings in Digital Cultural Trade.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "He, G., Quan, S., &",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": " Zhang, D.*（共同一作）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ". Generative AI and the Provision of Public Information: Evidence from Local Governments in China.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "Liang, Z., Ma, S., & ",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "Zhang, D.（共同一作）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ". How International Return Migrants Reshape Immigrant-Trade Links: Evidence from Digital Cultural Trade.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "Chen, J., Yuan, Z., &",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": " Zhang, D.（共同一作）",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": ". Unlocking Rural Assets: Collateralizing Land Management Rights and E-commerce Development in China.",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -60,6 +651,25 @@
       "titleEn": "Newspapers and magazines",
       "items": [
         "马述忠，陈怡朵、张道涵．打破数字贸易壁垒助力外贸高质量发展．浙江日报，2024-06-19(08)．"
+      ],
+      "runs": [
+        [
+          {
+            "text": "马述忠，陈怡朵、",
+            "bold": false,
+            "italic": false
+          },
+          {
+            "text": "张道涵",
+            "bold": true,
+            "italic": false
+          },
+          {
+            "text": "．打破数字贸易壁垒助力外贸高质量发展．浙江日报，2024-06-19(08)．",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -70,6 +680,29 @@
         "“数字贸易壁垒对中国对外贸易高质量发展的影响及对策研究”，国家社会科学基金重大项目（23&ZD084），80万，2024.01-2028.12，参与．",
         "“数字经济时代中国推动全球经济治理机制变革研究”，国家社会科学基金重大项目（20ZDA103），80万，2020.04-2022.04，参与．",
         "“跨境电商推进我国数字贸易强国建设研究”，国家自然科学基金面上项目（71973120），48万，2020.01-2023.12，参与．"
+      ],
+      "runs": [
+        [
+          {
+            "text": "“数字贸易壁垒对中国对外贸易高质量发展的影响及对策研究”，国家社会科学基金重大项目（23&ZD084），80万，2024.01-2028.12，参与．",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "“数字经济时代中国推动全球经济治理机制变革研究”，国家社会科学基金重大项目（20ZDA103），80万，2020.04-2022.04，参与．",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "“跨境电商推进我国数字贸易强国建设研究”，国家自然科学基金面上项目（71973120），48万，2020.01-2023.12，参与．",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -79,6 +712,22 @@
       "items": [
         "全国高校国际贸易学科协作组第三届数字贸易论坛，浙江大学，分论坛汇报，2025年6月．",
         "全国高校国际贸易学科协作组第二届数字贸易论坛，南开大学，分论坛汇报，2024年6月．"
+      ],
+      "runs": [
+        [
+          {
+            "text": "全国高校国际贸易学科协作组第三届数字贸易论坛，浙江大学，分论坛汇报，2025年6月．",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "全国高校国际贸易学科协作组第二届数字贸易论坛，南开大学，分论坛汇报，2024年6月．",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -87,6 +736,15 @@
       "titleEn": "Academic service",
       "items": [
         "担任《经济学动态》《管理现代化》、International Review of Economics & Finance等国内外学术期刊匿名审稿人"
+      ],
+      "runs": [
+        [
+          {
+            "text": "担任《经济学动态》《管理现代化》、International Review of Economics & Finance等国内外学术期刊匿名审稿人",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -101,6 +759,57 @@
         "2019-2020学年本专科生国家奖学金，教育部，2020年11月．",
         "2018-2019学年本专科生国家奖学金，教育部，2019年10月．",
         "2017-2018学年本专科生国家奖学金，教育部，2018年10月．"
+      ],
+      "runs": [
+        [
+          {
+            "text": "浙江大学2026届省级优秀毕业研究生，浙江省教育厅，2026年5月.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "浙江大学毕业研究生奖学金，浙江大学研究生院，2026年3月.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "2025年博士研究生国家奖学金，教育部，2025年11月．",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "2024年博士研究生国家奖学金，教育部，2024年11月．",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "2019-2020学年本专科生国家奖学金，教育部，2020年11月．",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "2018-2019学年本专科生国家奖学金，教育部，2019年10月．",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "2017-2018学年本专科生国家奖学金，教育部，2018年10月．",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -112,6 +821,36 @@
         "数字贸易学. 北京：中国人民大学出版社2024年2月第1版. 536千字. 参编章节.",
         "数字贸易学. 北京：高等教育出版社2022年6月第1版. 540千字. 参编章节.",
         "团体标准《数字贸易基本概念与关键倡议（T/CCPITCSC 177—2025）》《数字贸易开放型产教融合实践中心建设与运营管理规范（T/CCPITCSC 167—2025）》《数字贸易产教融合共同体运作模式与管理规范（T/CCPITCSC 176—2025）》起草组成员."
+      ],
+      "runs": [
+        [
+          {
+            "text": "中级数字贸易学（新编21世纪研究生系列教材）. 北京：中国人民大学出版社2025年7月版. 718千字. 参编章节.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "数字贸易学. 北京：中国人民大学出版社2024年2月第1版. 536千字. 参编章节.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "数字贸易学. 北京：高等教育出版社2022年6月第1版. 540千字. 参编章节.",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "团体标准《数字贸易基本概念与关键倡议（T/CCPITCSC 177—2025）》《数字贸易开放型产教融合实践中心建设与运营管理规范（T/CCPITCSC 167—2025）》《数字贸易产教融合共同体运作模式与管理规范（T/CCPITCSC 176—2025）》起草组成员.",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     },
     {
@@ -121,6 +860,22 @@
       "items": [
         "雅思6.5",
         "Stata、Python、MATLAB、ArcGIS、Codex、LaTeX、Office"
+      ],
+      "runs": [
+        [
+          {
+            "text": "雅思6.5",
+            "bold": false,
+            "italic": false
+          }
+        ],
+        [
+          {
+            "text": "Stata、Python、MATLAB、ArcGIS、Codex、LaTeX、Office",
+            "bold": false,
+            "italic": false
+          }
+        ]
       ]
     }
   ]

@@ -2,7 +2,7 @@
   'use strict';
   let language = 'zh';
   try { language = localStorage.getItem('academic-language') === 'en' ? 'en' : 'zh'; } catch (_) {}
-  let filter = 'featured';
+  let filter = 'all';
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const t = (zh, en) => language === 'en' ? en : zh;
@@ -18,16 +18,20 @@
   }
   function renderPapers() {
     const query = $('paper-search').value.trim().toLocaleLowerCase();
-    const papers = ACADEMIC.publications.filter(p => (filter === 'all' || (filter === 'featured' ? p.featured : p.status === filter)) && (!query || [p.title,p.titleEn,p.authors,p.authorsEn,p.journal,p.journalEn,p.year].join(' ').toLocaleLowerCase().includes(query)));
-    if (filter !== 'featured') papers.sort((a,b) => (b.year || 0) - (a.year || 0));
+    const papers = ACADEMIC.publications.filter(p => (filter === 'all' || p.status === filter) && (!query || [p.title,p.titleEn,p.authors,p.authorsEn,p.journal,p.journalEn,p.year].join(' ').toLocaleLowerCase().includes(query)));
+    papers.sort((a,b) => (b.year || 0) - (a.year || 0));
     $('paper-count').textContent = t(`显示 ${papers.length} 篇`, `${papers.length} paper${papers.length === 1 ? '' : 's'}`);
     $('paper-list').innerHTML = papers.length ? papers.map(p => {
       const working = p.status === 'working';
       const contribution = [p.cofirst ? t('共同第一作者','Equal contribution') : '', p.corresponding ? t('通讯作者','Corresponding author') : ''].filter(Boolean).join(' · ');
-      const link = working ? 'mailto:' + ACADEMIC.email + '?subject=' + encodeURIComponent('Paper request: ' + p.title) : sourceUrl(p);
-      return `<article class="paper" id="paper-${p.id}"><div class="paper-year">${p.year || `<span class="paper-tag">${working ? t('工作论文','Working paper') : t('录用待刊','Accepted')}</span>`}</div><div class="paper-body"><h3 class="paper-title"><a href="${esc(link)}" ${working ? '' : 'target="_blank" rel="noopener noreferrer"'}>${esc(localized(p,'title'))}</a></h3><p class="paper-authors">${names(localized(p,'authors'))}</p>${p.journal ? `<p class="paper-journal"><em>${esc(localized(p,'journal'))}</em>${p.issue ? ' · ' + esc(p.issue) : ' · ' + t('录用待刊','Forthcoming')}</p>` : ''}${contribution ? `<p class="paper-contribution">${esc(contribution)}</p>` : ''}${p.note ? `<p class="paper-note">${esc(localized(p,'note'))}</p>` : ''}<div class="paper-actions"><a href="${esc(link)}" ${working ? '' : 'target="_blank" rel="noopener noreferrer"'}>${working ? t('邮件索取论文','Request paper') : p.doi || p.url ? t('期刊页面','Publication page') : t('学术检索','Find paper')}</a>${working ? '' : `<button data-cite="${p.id}">${t('复制引用','Copy citation')}</button>`}</div>${p.summary ? `<details><summary>${t('研究概述','Research overview')}</summary><p>${esc(localized(p,'summary'))}</p></details>` : ''}</div></article>`;
+      const title = esc(localized(p,'title'));
+      const paperTitle = working ? title : `<a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${title}</a>`;
+      const journal = !working && p.journal ? `<p class="paper-journal"><em>${esc(localized(p,'journal'))}</em>${p.issue ? ' · ' + esc(p.issue) : ''}</p>` : '';
+      const actions = working ? '' : `<div class="paper-actions"><a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${p.doi || p.url ? t('期刊页面','Publication page') : t('学术检索','Find paper')}</a><button data-cite="${p.id}">${t('复制引用','Copy citation')}</button></div>`;
+      const note = !working && p.note ? `<p class="paper-note">${esc(localized(p,'note'))}</p>` : '';
+      const summary = !working && p.summary ? `<details><summary>${t('研究概述','Research overview')}</summary><p>${esc(localized(p,'summary'))}</p></details>` : '';
+      return `<article class="paper" id="paper-${p.id}"><div class="paper-year">${p.year || `<span class="paper-tag">${t('工作论文','Working paper')}</span>`}</div><div class="paper-body"><h3 class="paper-title">${paperTitle}</h3><p class="paper-authors">${names(localized(p,'authors'))}</p>${journal}${contribution ? `<p class="paper-contribution">${esc(contribution)}</p>` : ''}${note}${actions}${summary}</div></article>`;
     }).join('') : `<p class="paper-empty">${t('当前分类中没有匹配的论文，可尝试其他关键词或切换到“全部”。','No matching papers in this category. Try another search or select All.')}</p>`;
-    $('show-all').hidden = filter !== 'featured' || !!query;
     $('translation-note').hidden = language !== 'en';
     document.querySelectorAll('[data-filter]').forEach(button => { const selected = button.dataset.filter === filter; button.classList.toggle('active', selected); button.setAttribute('aria-pressed', String(selected)); });
   }
@@ -55,7 +59,6 @@
   $('language-toggle').addEventListener('click', () => setLanguage(language === 'zh' ? 'en' : 'zh'));
   $('paper-search').addEventListener('input', renderPapers);
   document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter; renderPapers(); }));
-  $('show-all').addEventListener('click', () => { filter = 'all'; renderPapers(); document.querySelector('.paper-toolbar').scrollIntoView({behavior:'smooth',block:'start'}); });
   $('paper-list').addEventListener('click', event => { const button = event.target.closest('[data-cite]'); if (button) { const p = ACADEMIC.publications.find(p => p.id === button.dataset.cite); if (p) copy(citation(p)); } });
   $('copy-email').addEventListener('click', () => copy(ACADEMIC.email));
   $('close-dialog').addEventListener('click', () => $('citation-dialog').close());

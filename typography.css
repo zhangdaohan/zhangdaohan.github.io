@@ -41,3 +41,6 @@ h3, h4, .paper-title { font-weight: 600; }
 .paper-year, .email-link, .footer-name, .monogram, .course-icon {
   font-family: "Times New Roman", var(--font-fang);
 }
+
+.cv-page strong{font-weight:700}
+.cv-page .citation-text em{font-style:italic;font-weight:inherit}
