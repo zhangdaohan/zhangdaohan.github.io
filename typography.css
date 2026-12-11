@@ -44,3 +44,6 @@ h3, h4, .paper-title { font-weight: 600; }
 
 .cv-page strong{font-weight:700}
 .cv-page .citation-text em{font-style:italic;font-weight:inherit}
+
+/* Justify biography paragraphs while keeping the final line naturally aligned. */
+.about-content>p,.cv-page #biography>p{text-align:justify;text-justify:auto;text-align-last:start}
