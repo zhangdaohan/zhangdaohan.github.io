@@ -7,7 +7,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const t = (zh, en) => language === 'en' ? en : zh;
   const localized = (p, field) => language === 'en' && p[field + 'En'] ? p[field + 'En'] : p[field];
-  const sourceUrl = p => p.doi ? 'https://doi.org/' + p.doi : (p.url || 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title));
+  const sourceUrl = p => p.url || (p.doi ? 'https://doi.org/' + p.doi : '');
   const citation = p => `${p.authors.replace(/\*/g, '')}. ${p.year || (p.status === 'accepted' ? t('录用待刊', 'Forthcoming') : t('工作论文', 'Working paper'))}. ${p.title}.${p.journal ? ' ' + p.journal : ''}${p.issue ? ', ' + p.issue : ''}.${p.doi ? ' https://doi.org/' + p.doi : ''}`;
   const names = (s, cofirst) => esc(s).replace(/(?:Daohan Zhang|Zhang, D\.|张道涵)\*?/g, name => `<strong>${name}${cofirst ? t('（共同一作）',' (co-first author)') : ''}</strong>`);
   let toastTimer;
@@ -29,7 +29,7 @@
       const title = esc(localized(p,'title'));
       const paperTitle = working ? title : `<a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${title}</a>`;
       const journal = (!working || p.accepted) && p.journal ? `<p class="paper-journal"><em>${esc(localized(p,'journal'))}</em>${p.ranking ? t('（',' (') + esc(localized(p,'ranking')) + t('）',')') : ''}${p.accepted ? ' · ' + t('录用待刊','Accepted for publication') : ''}${p.issue ? ' ' + esc(p.issue) : ''}</p>` : '';
-      const actions = working ? '' : `<div class="paper-actions"><a href="${esc(sourceUrl(p))}" target="_blank" rel="noopener noreferrer">${t('查看论文','View paper')}</a><button data-cite="${p.id}">${t('复制引用','Copy citation')}</button></div>`;
+      const actions = working ? '' : `<div class="paper-actions"><a href="${esc(p.pdf)}" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="${esc(t('查看论文 PDF：','View paper PDF: ') + localized(p,'title'))}">${t('查看论文','View paper')}</a><button data-cite="${p.id}">${t('复制引用','Copy citation')}</button></div>`;
       const note = !working && p.note ? `<p class="paper-note">${esc(localized(p,'note'))}</p>` : '';
       return `<article class="paper" id="paper-${p.id}"><div class="paper-year">${p.year || `<span class="paper-tag">${t('工作论文','Working paper')}</span>`}</div><div class="paper-body"><h3 class="paper-title">${paperTitle}</h3><p class="paper-authors">${names(localized(p,'authors'),p.cofirst)}</p>${journal}${note}${actions}</div></article>`;
     }).join('') : `<p class="paper-empty">${t('当前分类中没有匹配的论文，可尝试其他关键词或切换到“全部”。','No matching papers in this category. Try another search or select All.')}</p>`;
@@ -59,6 +59,7 @@
     $('main-nav').setAttribute('aria-label', t('主导航','Main navigation'));
     $('close-dialog').setAttribute('aria-label', t('关闭','Close'));
     document.querySelectorAll('a[href="cv.html"],a[href="cv-en.html"]').forEach(link => link.href = language === 'en' ? 'cv-en.html' : 'cv.html');
+    document.querySelectorAll('[data-dataset-page]').forEach(link => link.href = language === 'en' ? 'data/telegraph-1907-en.html' : 'data/telegraph-1907.html');
     try { localStorage.setItem('academic-language', language); } catch (_) {}
     renderPapers(); renderGrants();
   }
